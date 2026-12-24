@@ -169,7 +169,7 @@ fn parse(output: &str) -> Results {
     let mut results = Results::default();
     for line in output.lines() {
         let line = strip_ansi(line);
-        // cargo 的状态词右对齐到第 12 列：`     Running unittests src/lib.rs (target/debug/deps/onebyone-…)`
+        // cargo 的状态词右对齐到第 12 列：`     Running unittests src/lib.rs (target/debug/build/onebyone/…/out/onebyone-…)`
         if let Some(rest) = line.strip_prefix("     Running ") {
             let name = rest.rsplit_once(" (").map_or(rest, |(name, _)| name);
             results.targets.push(Target::new(name.replace('\\', "/")));
